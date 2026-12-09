@@ -772,7 +772,7 @@ body::after {
 .bio-photo img { width:100%; height:540px; object-fit:cover; object-position:top; }
 .bio-text .eyebrow { margin-bottom:1.5rem; }
 .bio-text h2 { font-family:var(--fc); text-transform:uppercase; color:var(--GX); font-size:clamp(2rem,4vw,3rem); margin-bottom:1.5rem; }
-.bio-text p { color:rgba(28,40,24,.65); margin-bottom:1.2rem; font-size:.93rem; text-align:justify; hyphens:auto; }
+.bio-text p { color:rgba(28,40,24,.65); margin-bottom:1.2rem; font-size:.93rem; text-align:left; }
 .bio-quote { border-left:3px solid var(--G); padding:1.25rem 1.5rem; background:rgba(58,82,64,.07); margin:2rem 0; }
 .bio-quote p { font-weight:600; font-style:italic; color:var(--GD); font-size:1rem; }
 .timeline { margin-top:3rem; }
@@ -902,11 +902,11 @@ body::after {
 .prop-modal__eyebrow { display:block; color:var(--B); font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; margin-bottom:.5rem; }
 .prop-modal__title { font-family:var(--fc); color:var(--W); text-transform:uppercase; font-size:clamp(1.6rem,4vw,2.3rem); line-height:1.02; margin-bottom:1.25rem; padding-right:2rem; }
 .prop-modal__img { display:block; width:100%; height:auto; border-radius:10px; margin-bottom:1.5rem; border:1px solid rgba(196,168,130,.18); }
-.prop-modal__lead { color:rgba(255,255,255,.82); font-size:1rem; margin-bottom:1.5rem; line-height:1.7; text-align:justify; hyphens:auto; }
+.prop-modal__lead { color:rgba(255,255,255,.82); font-size:1rem; margin-bottom:1.5rem; line-height:1.7; text-align:left; }
 .prop-modal__body h3 { color:var(--B); font-size:.92rem; letter-spacing:.05em; text-transform:uppercase; margin:1.6rem 0 .55rem; }
 .prop-modal__body h3:first-child { margin-top:0; }
 .prop-modal__body h4 { color:rgba(255,255,255,.92); font-size:.9rem; font-weight:700; margin:1.2rem 0 .35rem; }
-.prop-modal__body p { color:rgba(255,255,255,.7); font-size:.94rem; line-height:1.75; margin-bottom:1rem; text-align:justify; hyphens:auto; }
+.prop-modal__body p { color:rgba(255,255,255,.7); font-size:.94rem; line-height:1.75; margin-bottom:1rem; text-align:left; }
 .prop-modal__body ul { padding-left:1.4rem; margin-bottom:1rem; }
 .prop-modal__body li { list-style:disc; color:rgba(255,255,255,.68); font-size:.92rem; line-height:1.7; margin-bottom:.4rem; }
 
@@ -958,7 +958,7 @@ body::after {
 .manifesto-content h1 { font-family:var(--fc); color:var(--W); font-size:clamp(4rem,11vw,10rem); line-height:.84; text-transform:uppercase; margin-bottom:2rem; }
 .manifesto-content h1 em { font-style:normal; color:var(--B); }
 .manifesto-hr { width:3rem; height:2px; background:var(--B); margin:2rem 0; }
-.manifesto-p p { color:rgba(255,255,255,.72); font-size:clamp(.95rem,1.6vw,1.1rem); line-height:1.8; margin-bottom:1.5rem; text-align:justify; hyphens:auto; }
+.manifesto-p p { color:rgba(255,255,255,.72); font-size:clamp(.95rem,1.6vw,1.1rem); line-height:1.8; margin-bottom:1.5rem; text-align:left; }
 
 /* ============================================
    NOTÃCIAS
@@ -1098,7 +1098,7 @@ body::after {
 .priv-body h3 { color:var(--B); margin:2rem 0 .6rem; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; }
 .priv-body h3:first-child { margin-top:0; }
 .priv-body h4 { color:var(--W); margin:1.5rem 0 .5rem; font-size:.95rem; }
-.priv-body p { margin-bottom:1rem; font-size:.92rem; text-align:justify; hyphens:auto; }
+.priv-body p { margin-bottom:1rem; font-size:.92rem; }
 .priv-body ul { padding-left:1.5rem; margin-bottom:1rem; }
 .priv-body li { list-style:disc; font-size:.9rem; color:rgba(255,255,255,.58); line-height:1.7; margin-bottom:.35rem; }
 .priv-body a { color:var(--B); }
@@ -1374,8 +1374,8 @@ footer {
 
   /* ===== /sobre (bio) — timeline PERMANECE à esquerda ===== */
   .bio-text { text-align:center; }
-  /* corpo da biografia JUSTIFICADO (ABNT) no mobile também (título/eyebrow seguem centralizados) */
-  .bio-text p { text-align:justify; }
+  /* corpo da biografia alinhado à ESQUERDA (título/eyebrow seguem centralizados) */
+  .bio-text p { text-align:left; }
   .bio-text .timeline, .bio-text .tl-body { text-align:left; }
   /* Comenda + credenciais ficam alinhadas à ESQUERDA no mobile (legibilidade) */
   .bio-text .honor-body, .bio-text .creds { text-align:left; }
@@ -1780,4 +1780,69 @@ html.a11y-contrast .foot-bottom a {
   .mtmap__float { animation:none; }
   .mtmap__pan.is-flying { transition:none; }
   .mtmap__muni { transition:none; }
+}
+
+/* ============================================================
+   CELULAR — leitura e toque (<=768px)
+   ------------------------------------------------------------
+   Só vale abaixo do breakpoint do celular: o computador não muda.
+   Mínimos: rótulos com 12px, texto corrido com 16px e entrelinha
+   ~1.6, alvos de toque com 44px. Fica no fim do arquivo para
+   vencer as regras anteriores de mesma especificidade.
+============================================================ */
+@media(max-width:768px) {
+  /* rótulos (eyebrows, selos, datas, chamadas) com no mínimo 12px */
+  .eyebrow, .hero-sub, .why-caption, .prop-link, .propostas-temas-cap,
+  .honor-eyebrow, .honor-meta, .creds-col h4, .comenda-band-eyebrow,
+  .prop-filter-menu__label, .tema-card__link, .prop-modal__eyebrow,
+  .news-badge, .news-tag, .news-date, .fg label, .foot-col h2,
+  .foot-bottom p, .foot-bottom a, .foot-bottom__left .foot-credit,
+  .welcome-eyebrow, .mtmap__search-label, .mtmap__chip, .mtmap__panel-eyebrow,
+  .lead-modal__eyebrow, .lead-field span, .tgt .lbl { font-size:.75rem; }
+  .btn { font-size:.8rem; }
+
+  /* texto corrido com 16px */
+  .hero-lead, .why-lead, .cta-lead, .page-hero p, .prop-card p,
+  .bio-text p, .tl-body p, .honor-desc, .eixo-card p,
+  .prop-modal__lead, .prop-modal__body p, .prop-modal__body li,
+  .mt-bloco p, .manifesto-p p, .news-section-sub, .news-card p,
+  .tropa-hero p, .form-box > p, .wpp-section > p, .legal-alert p,
+  .priv-body p, .priv-body li, .lead-modal__lead, .welcome-sub {
+    font-size:1rem; line-height:1.65;
+  }
+  .creds-col li { font-size:.95rem; line-height:1.55; }
+  .prop-card h3, .news-card h3 { font-size:1.05rem; }
+  .foot-logo p, .foot-col a { font-size:.95rem; }
+  .foot-email { font-size:.9rem; }
+
+  /* alvos de toque com pelo menos 44px (rodapé, redes, chamadas) */
+  .foot-logo > a { display:inline-flex; align-items:center; min-height:44px; }
+  .foot-col li { margin-bottom:0; }
+  .foot-col a, .foot-legal a, .foot-email {
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px;
+  }
+  .foot-email { margin-top:.4rem; }
+  .foot-legal { gap:0 1.1rem; }
+  .foot-social { gap:.6rem; }
+  .soc-btn { width:44px; height:44px; font-size:1rem; }
+  .prop-link { min-height:44px; margin-top:.75rem; padding:0 .5rem; }
+  .eixo-btn { min-height:44px; }
+  .welcome-close { width:44px; height:44px; top:.25rem; right:.25rem; }
+
+  /* textos longos à esquerda e com mais largura útil nos cartões */
+  .eixo-card { text-align:left; justify-items:start; padding:1.75rem 1.25rem; }
+  .news-body { padding:1.25rem; }
+
+  /* títulos: sem uma palavra por linha */
+  .why-title { font-size:clamp(2.5rem,12vw,3.25rem); line-height:.95; }
+  .why-title br { display:none; }
+  .manifesto-content h1 { font-size:clamp(3rem,15vw,4rem); line-height:.9; }
+
+  /* o botão do VLibras (o plugin novo desenha dentro de #vlibras-access-wrapper,
+     num shadow DOM) não fica por cima do popup de boas-vindas */
+  body:has(.welcome-backdrop) [vw],
+  body:has(.welcome-backdrop) #vlibras-access-wrapper { display:none !important; }
+  /* enquanto o banner de cookies está na tela (colado embaixo), o botão do
+     assistente some para não ficar por cima dele; volta ao decidir */
+  body:has([role="dialog"][aria-label="Consentimento de cookies"]) button[aria-label="Abrir assistente virtual"] { display:none !important; }
 }

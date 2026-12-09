@@ -138,9 +138,10 @@ export default async function Home() {
             <div className="why-left">
               <div className="eyebrow eyebrow-dark sl" style={{ marginBottom: '1.25rem' }}>{why.eyebrow}</div>
               <h2 className="why-title sl d1">
-                POR<br />QUE<br />
-                <em>ENTRAR</em><br />
-                PARA A<br />POLÍTICA?
+                {/* espaço antes de cada <br>: no celular as quebras somem (globals.css) */}
+                POR <br />QUE <br />
+                <em>ENTRAR</em> <br />
+                PARA A <br />POLÍTICA?
               </h2>
               {why.paragraphs.map((p, i) => (
                 <p key={i} className={`why-lead fi d${Math.min(i + 2, 4)}`}>
