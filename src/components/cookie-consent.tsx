@@ -76,6 +76,8 @@ export function CookieConsent() {
       // best-effort: se não der para gravar, ao menos some nesta sessão.
     }
     setVisible(false);
+    // Avisa o popup de boas-vindas (no celular ele espera o banner sumir).
+    window.dispatchEvent(new Event("cookie-consent-decided"));
   }
 
   // Sem flash no SSR: nada é renderizado até decidir mostrar no cliente.
@@ -86,8 +88,10 @@ export function CookieConsent() {
     zIndex: 9995, // acima do conteúdo; não sobrepõe o FAB (posicionado longe dele)
     // Longe do FAB do WhatsApp (canto inferior direito, .wa-float):
     //  - telas largas: card ancorado à esquerda terminando bem antes do FAB.
-    //  - telas estreitas: card acima do FAB (bottom elevado), largura cheia.
-    bottom: isNarrow ? "5.5rem" : "1.5rem",
+    //  - telas estreitas: card colado embaixo, largura cheia; enquanto ele
+    //    estiver na tela o FAB fica escondido (globals.css), para o card não
+    //    subir até os botões principais do topo da home.
+    bottom: isNarrow ? "0.75rem" : "1.5rem",
     left: isNarrow ? "0.75rem" : "1.5rem",
     right: isNarrow ? "0.75rem" : "6.5rem",
     maxWidth: isNarrow ? undefined : 720,
@@ -96,13 +100,14 @@ export function CookieConsent() {
     border: "1px solid rgba(0,184,75,.25)",
     borderRadius: 14,
     boxShadow: "0 18px 50px rgba(0,0,0,.55)",
-    padding: isNarrow ? "1rem 1.1rem" : "1rem 1.25rem",
+    padding: isNarrow ? "0.85rem 1rem" : "1rem 1.25rem",
     color: "#e6edf3",
     display: "flex",
     flexDirection: isNarrow ? "column" : "row",
     alignItems: isNarrow ? "stretch" : "center",
-    gap: isNarrow ? "0.85rem" : "1.25rem",
-    fontSize: "0.9rem",
+    gap: isNarrow ? "0.7rem" : "1.25rem",
+    // celular: texto do aviso em 16 px (legível sem zoom)
+    fontSize: isNarrow ? "1rem" : "0.9rem",
     lineHeight: 1.5,
     opacity: entered ? 1 : 0,
     transform: entered ? "translateY(0)" : "translateY(8px)",
@@ -133,6 +138,8 @@ export function CookieConsent() {
     lineHeight: 1.2,
     flex: isNarrow ? "1 1 130px" : "0 0 auto",
     whiteSpace: "nowrap",
+    // celular: alvo de toque com pelo menos 44 px de altura
+    minHeight: isNarrow ? 44 : undefined,
   };
 
   const ghostBtn: React.CSSProperties = {

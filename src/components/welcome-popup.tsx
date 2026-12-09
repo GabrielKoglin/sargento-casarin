@@ -4,7 +4,8 @@
 // welcome-popup.tsx — modal de boas-vindas (aparece no 1º acesso da sessão)
 // ============================================================================
 // Aparece "de cara" quando alguém entra no site, com os 4 caminhos de
-// participação. Mostra UMA vez por sessão (sessionStorage) para não repetir a
+// participação (no celular, só depois de rolar/esperar e sem o banner de
+// cookies na tela). Mostra UMA vez por sessão (sessionStorage) para não repetir a
 // cada navegação. Acessível: role=dialog + aria-modal, foco preso no card, Esc
 // e clique no fundo fecham, e o foco volta para onde estava. SSR-safe: só
 // aparece após o efeito no cliente (nada toca window no render).
@@ -13,6 +14,12 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const SEEN_KEY = "casarin_welcome_seen";
+// Mesmo breakpoint do layout de celular no globals.css.
+const MOBILE_QUERY = "(max-width: 768px)";
+const MOBILE_DELAY_MS = 15000;
+// Combinados com cookie-consent.tsx (chave salva e evento disparado ao decidir).
+const COOKIE_KEY = "cookie-consent";
+const COOKIE_EVENT = "cookie-consent-decided";
 
 type Action = {
   label: string;
@@ -53,8 +60,50 @@ export function WelcomePopup() {
       seen = false;
     }
     if (seen) return;
-    const t = setTimeout(() => setOpen(true), 550);
-    return () => clearTimeout(t);
+
+    // Computador: como sempre, abre logo depois de a página pintar.
+    if (!window.matchMedia(MOBILE_QUERY).matches) {
+      const t = setTimeout(() => setOpen(true), 550);
+      return () => clearTimeout(t);
+    }
+
+    // Celular: o popup cobria a tela inteira na abertura, junto com o banner de
+    // cookies. Aqui ele só aparece depois que a pessoa rola uma tela (ou após
+    // MOBILE_DELAY_MS) e nunca enquanto o banner de cookies estiver na tela.
+    let ready = false;
+    let cookieDecided = false;
+    try {
+      const v = localStorage.getItem(COOKIE_KEY);
+      cookieDecided = v === "accepted" || v === "rejected";
+    } catch {
+      cookieDecided = false;
+    }
+    const tryOpen = () => {
+      if (ready && cookieDecided) {
+        cleanup();
+        setOpen(true);
+      }
+    };
+    const trigger = () => {
+      ready = true;
+      tryOpen();
+    };
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.8) trigger();
+    };
+    const onCookieDecided = () => {
+      cookieDecided = true;
+      tryOpen();
+    };
+    const t = setTimeout(trigger, MOBILE_DELAY_MS);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(COOKIE_EVENT, onCookieDecided);
+    function cleanup() {
+      clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(COOKIE_EVENT, onCookieDecided);
+    }
+    return cleanup;
   }, [isAdmin]);
 
   const close = useCallback(() => setOpen(false), []);
